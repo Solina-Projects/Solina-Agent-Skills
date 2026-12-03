@@ -1,0 +1,251 @@
+# categories.yaml — skill-to-category mapping for Solina Agent Skills.
+# The README generator (scripts/generate_readme.py) reads this file.
+# When adding a skill, add it here too: the generator fails if a
+# skill folder has no category, or a listed skill no longer exists.
+
+categories:
+  - key: android
+    emoji: "🤖"
+    title_en: "Android & Mobile"
+    title_fa: "اندروید و موبایل"
+  - key: expo
+    emoji: "📱"
+    title_en: "Expo & React Native"
+    title_fa: "اکسپو و ری‌اکت نیتیو"
+  - key: rom
+    emoji: "🧱"
+    title_en: "Custom ROMs & Kernels"
+    title_fa: "رام سفارشی و کرنل"
+  - key: design
+    emoji: "🎨"
+    title_en: "Design & UI"
+    title_fa: "طراحی و رابط کاربری"
+  - key: languages
+    emoji: "💻"
+    title_en: "Languages & Frameworks"
+    title_fa: "زبان‌ها و فریم‌ورک‌ها"
+  - key: workflow
+    emoji: "🛠️"
+    title_en: "Code Quality & Workflow"
+    title_fa: "کیفیت کد و گردش کار"
+  - key: devops
+    emoji: "☁️"
+    title_en: "Servers, DevOps & GitHub"
+    title_fa: "سرور، دواپس و گیت‌هاب"
+  - key: ai
+    emoji: "🧠"
+    title_en: "AI, Agents & MCP"
+    title_fa: "هوش مصنوعی، ایجنت و MCP"
+  - key: messaging
+    emoji: "💬"
+    title_en: "Messaging & Social"
+    title_fa: "پیام‌رسان و شبکه‌های اجتماعی"
+  - key: media
+    emoji: "🎬"
+    title_en: "Media, Docs & Files"
+    title_fa: "رسانه، سند و فایل"
+  - key: web
+    emoji: "🌐"
+    title_en: "Web & Browser"
+    title_fa: "وب و مرورگر"
+  - key: data
+    emoji: "🗄️"
+    title_en: "Data, Backend & Performance"
+    title_fa: "داده، بک‌اند و عملکرد"
+
+skills:
+  a11y-debugging: web
+  academy-guide: ai
+  accessibility: android
+  adaptive-ui: android
+  algorithmic-art: design
+  alpha-cutout: media
+  android-architecture: android
+  android-automation-accessibility: android
+  android-engineering: android
+  android-setup: android
+  android-testing: android
+  antislop-code: workflow
+  antislop-copywriting: design
+  antislop-human: design
+  antislop-layoutmobile: design
+  antislop-ui: design
+  api-and-interface-design: languages
+  apk-run: android
+  archify: workflow
+  archify-review: workflow
+  archify-tuning: workflow
+  async-python-patterns: languages
+  banner-design: design
+  biometrics: android
+  brainstorming: workflow
+  brand: design
+  brand-guidelines: design
+  browser-automation: web
+  browser-testing-with-devtools: web
+  canvas-design: design
+  chrome-devtools: web
+  chrome-devtools-cli: web
+  ci-cd-and-automation: devops
+  ci-cd-android: devops
+  claude-api: ai
+  code-review-and-quality: workflow
+  code-review-testing: workflow
+  code-simplification: workflow
+  compose-animation: android
+  compose-navigation: android
+  compose-ui: android
+  constraint-driven-development: workflow
+  context-engineering: workflow
+  cookie-debugging: web
+  craft-anything: ai
+  cursor-rig: design
+  custom-rom-development: rom
+  datastore: data
+  debug-optimize-lcp: web
+  debugging-and-error-recovery: workflow
+  deprecation-and-migration: workflow
+  design: design
+  design-system: design
+  design-taste-frontend: design
+  design-tokens: design
+  dimensional-drawing: design
+  dimensional-drawing-motion: design
+  discernment-nudge: workflow
+  django-pro: languages
+  doc-coauthoring: workflow
+  documentation-and-adrs: workflow
+  docx: media
+  doubt-driven-development: workflow
+  eas-app-stores: devops
+  eas-hosting: devops
+  eas-observe: devops
+  eas-simulator: devops
+  eas-update: devops
+  eas-update-insights: devops
+  eas-workflows: devops
+  exploded-view: design
+  expo-animation: expo
+  expo-app-clip: expo
+  expo-brownfield: expo
+  expo-data-fetching: expo
+  expo-design-system: design
+  expo-dev-client: expo
+  expo-dom: expo
+  expo-examples: expo
+  expo-migrate-module: expo
+  expo-module: expo
+  expo-native-ui: expo
+  expo-overview: expo
+  expo-project-structure: expo
+  expo-router: expo
+  expo-ui: expo
+  expo-upgrade: expo
+  expo-web-to-native: expo
+  fast-anything: languages
+  fastapi-pro: languages
+  fastapi-templates: languages
+  figma-design: design
+  find-skills: ai
+  firebase: data
+  frame-capture: design
+  frontend-design: design
+  frontend-ui-engineering: web
+  git-workflow-and-versioning: workflow
+  github-operations: devops
+  google-account-privacy: workflow
+  google-apps-android: android
+  google-ecosystem: android
+  gortex: ai
+  gradle: devops
+  hallmark: design
+  handling_pasted_secrets: workflow
+  hilt-di: android
+  idea-refine: workflow
+  impeccable: design
+  incremental-implementation: workflow
+  inspect-in-devtools: web
+  instagram-integration: messaging
+  internal-comms: workflow
+  interview-me: workflow
+  iran-mcp: ai
+  javascript-pro: languages
+  keenable: ai
+  kernel-development-skills: rom
+  kitesurf: devops
+  kotlin-patterns: android
+  lunaris-rom-build: rom
+  m3-expressive: android
+  material-3: android
+  material3: android
+  mcp-builder: devops
+  memory-leak-debugging: data
+  messaging-social-operations: messaging
+  modern-web-guidance: web
+  motion-assets: design
+  nextjs-app-router-patterns: languages
+  nodejs-best-practices: languages
+  notifications: android
+  observability-and-instrumentation: data
+  offline-first: data
+  pdf: media
+  perchance-image-gen: media
+  performance: android
+  performance-optimization: data
+  permissions: android
+  persian-rtl-design: design
+  phone-device-control: devops
+  planning-and-task-breakdown: workflow
+  play-store-release: android
+  pptx: media
+  python-patterns: languages
+  python-pro: languages
+  python-testing-patterns: languages
+  recurring_round_promises: workflow
+  retrofit: data
+  room-database: data
+  rust-anything: languages
+  rust-best-practices: languages
+  rust-port: languages
+  rust-review: languages
+  scroll-film: media
+  security: android
+  security-and-hardening: workflow
+  security_stop_approval: workflow
+  selfbot-feature-release: devops
+  shipping-and-launch: workflow
+  simplify-codebase: workflow
+  site-check: workflow
+  skill-creator: workflow
+  slack-gif-creator: messaging
+  slides: design
+  smali_verifyerror_repair: rom
+  software-engineering: workflow
+  solina-android: android
+  source-driven-development: workflow
+  spec-driven-development: workflow
+  stageshow: design
+  supabase-android: data
+  superpowers-dispatching-parallel-agents: workflow
+  superpowers-subagent-driven-development: workflow
+  telegram-integration: messaging
+  telegram-text-safely: messaging
+  test-driven-development: workflow
+  test-value: workflow
+  theme-factory: design
+  threejs-scene: web
+  tiktok-photo-edit-codes: messaging
+  tool-access-security: workflow
+  troubleshooting: web
+  typescript-expert: languages
+  ui-styling: design
+  ui-ux-design: design
+  ui-ux-pro-max: design
+  using-agent-skills: workflow
+  vercel-react-best-practices: devops
+  verify-live-state: workflow
+  web-artifacts-builder: web
+  web-design-guidelines: design
+  webapp-testing: web
+  whatsapp-integration: messaging
+  xlsx: media

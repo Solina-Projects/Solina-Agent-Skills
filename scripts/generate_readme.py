@@ -9,8 +9,8 @@ Run from the repo root:  python3 scripts/generate_readme.py
 
 Persian one-liners live in DESCRIPTIONS_FA below. When a new skill is added,
 add its Persian line there; the generator warns and falls back to English
-until it exists. Category assignment is explicit in ASSIGN; any skill not
-listed there fails the run so nothing is ever silently dropped.
+until it exists. Category assignment lives in categories.yaml at the repo root; any skill
+not listed there fails the run so nothing is ever silently dropped.
 """
 from pathlib import Path
 import re
@@ -25,123 +25,20 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 
-# (key, emoji, English title, Persian title)
-CATEGORIES = [
-    ("android", "🤖", "Android & Mobile", "اندروید و موبایل"),
-    ("expo", "📱", "Expo & React Native", "اکسپو و ری‌اکت نیتیو"),
-    ("rom", "🧱", "Custom ROMs & Kernels", "رام سفارشی و کرنل"),
-    ("design", "🎨", "Design & UI", "طراحی و رابط کاربری"),
-    ("languages", "💻", "Languages & Frameworks", "زبان‌ها و فریم‌ورک‌ها"),
-    ("workflow", "🛠️", "Code Quality & Workflow", "کیفیت کد و گردش کار"),
-    ("devops", "☁️", "Servers, DevOps & GitHub", "سرور، دواپس و گیت‌هاب"),
-    ("ai", "🧠", "AI, Agents & MCP", "هوش مصنوعی، ایجنت و MCP"),
-    ("messaging", "💬", "Messaging & Social", "پیام‌رسان و شبکه‌های اجتماعی"),
-    ("media", "🎬", "Media, Docs & Files", "رسانه، سند و فایل"),
-    ("web", "🌐", "Web & Browser", "وب و مرورگر"),
-    ("data", "🗄️", "Data, Backend & Performance", "داده، بک‌اند و عملکرد"),
-]
+# Categories and skill assignment come from categories.yaml at the repo root
+# (single source of truth; also the durable record for future republishes).
+# The generator fails if a skill folder has no category there.
+def _load_categories():
+    data = yaml.safe_load((ROOT / "categories.yaml").read_text(encoding="utf-8"))
+    categories = [
+        (c["key"], c["emoji"], c["title_en"], c["title_fa"])
+        for c in data["categories"]
+    ]
+    assign = dict(data["skills"])
+    return categories, assign
 
-# Explicit category per skill. Every skill folder must appear here exactly once.
-ASSIGN = {}
-for _name in [
-    "accessibility", "adaptive-ui", "android-architecture",
-    "android-automation-accessibility", "android-engineering", "android-setup",
-    "android-testing", "apk-run", "biometrics", "compose-animation",
-    "compose-navigation", "compose-ui", "google-apps-android",
-    "google-ecosystem", "hilt-di", "kotlin-patterns", "m3-expressive",
-    "material-3", "material3", "notifications", "performance", "permissions",
-    "play-store-release", "security", "solina-android",
-]:
-    ASSIGN[_name] = "android"
-for _name in [
-    "expo-animation", "expo-app-clip", "expo-brownfield", "expo-data-fetching",
-    "expo-dev-client", "expo-dom", "expo-examples", "expo-migrate-module",
-    "expo-module", "expo-native-ui", "expo-overview", "expo-project-structure",
-    "expo-router", "expo-ui", "expo-upgrade", "expo-web-to-native",
-]:
-    ASSIGN[_name] = "expo"
-for _name in [
-    "custom-rom-development", "lunaris-rom-build", "kernel-development-skills",
-    "smali_verifyerror_repair",
-]:
-    ASSIGN[_name] = "rom"
-for _name in [
-    "design", "design-system", "design-taste-frontend", "design-tokens",
-    "banner-design", "brand", "brand-guidelines", "figma-design", "ui-styling",
-    "ui-ux-design", "ui-ux-pro-max", "antislop-ui", "antislop-human",
-    "antislop-layoutmobile", "antislop-copywriting", "persian-rtl-design",
-    "theme-factory", "slides", "canvas-design", "algorithmic-art",
-    "dimensional-drawing", "dimensional-drawing-motion", "exploded-view",
-    "frame-capture", "motion-assets", "cursor-rig", "hallmark", "impeccable",
-    "frontend-design", "web-design-guidelines", "stageshow",
-    "expo-design-system",
-]:
-    ASSIGN[_name] = "design"
-for _name in [
-    "python-patterns", "python-pro", "python-testing-patterns",
-    "async-python-patterns", "typescript-expert", "javascript-pro",
-    "rust-best-practices", "rust-port", "rust-review", "rust-anything",
-    "fast-anything", "nodejs-best-practices", "django-pro", "fastapi-pro",
-    "fastapi-templates", "nextjs-app-router-patterns", "api-and-interface-design",
-]:
-    ASSIGN[_name] = "languages"
-for _name in [
-    "git-workflow-and-versioning", "code-review-and-quality",
-    "code-review-testing", "test-driven-development",
-    "debugging-and-error-recovery", "test-value", "code-simplification",
-    "simplify-codebase", "incremental-implementation",
-    "planning-and-task-breakdown", "spec-driven-development",
-    "source-driven-development", "software-engineering", "archify",
-    "archify-review", "archify-tuning", "skill-creator", "using-agent-skills",
-    "superpowers-dispatching-parallel-agents",
-    "superpowers-subagent-driven-development", "brainstorming",
-    "doc-coauthoring", "documentation-and-adrs", "interview-me", "idea-refine",
-    "discernment-nudge", "doubt-driven-development",
-    "constraint-driven-development", "context-engineering", "verify-live-state",
-    "site-check", "security_stop_approval", "recurring_round_promises",
-    "handling_pasted_secrets", "tool-access-security", "security-and-hardening",
-    "deprecation-and-migration", "shipping-and-launch", "internal-comms",
-    "antislop-code", "google-account-privacy",
-]:
-    ASSIGN[_name] = "workflow"
-for _name in [
-    "ci-cd-and-automation", "ci-cd-android", "eas-app-stores", "eas-hosting",
-    "eas-observe", "eas-simulator", "eas-update", "eas-update-insights",
-    "eas-workflows", "vercel-react-best-practices", "github-operations",
-    "mcp-builder", "kitesurf", "phone-device-control", "gradle",
-    "selfbot-feature-release",
-]:
-    ASSIGN[_name] = "devops"
-for _name in [
-    "claude-api", "keenable", "iran-mcp", "gortex", "craft-anything",
-    "find-skills", "academy-guide",
-]:
-    ASSIGN[_name] = "ai"
-for _name in [
-    "messaging-social-operations", "telegram-integration",
-    "telegram-text-safely", "whatsapp-integration", "instagram-integration",
-    "slack-gif-creator", "tiktok-photo-edit-codes",
-]:
-    ASSIGN[_name] = "messaging"
-for _name in [
-    "pdf", "docx", "pptx", "xlsx", "scroll-film", "perchance-image-gen",
-    "alpha-cutout",
-]:
-    ASSIGN[_name] = "media"
-for _name in [
-    "browser-automation", "browser-testing-with-devtools", "chrome-devtools",
-    "chrome-devtools-cli", "cookie-debugging", "debug-optimize-lcp",
-    "inspect-in-devtools", "web-artifacts-builder", "webapp-testing",
-    "modern-web-guidance", "frontend-ui-engineering", "a11y-debugging",
-    "troubleshooting", "threejs-scene",
-]:
-    ASSIGN[_name] = "web"
-for _name in [
-    "datastore", "room-database", "retrofit", "supabase-android", "firebase",
-    "offline-first", "observability-and-instrumentation",
-    "performance-optimization", "memory-leak-debugging",
-]:
-    ASSIGN[_name] = "data"
+
+CATEGORIES, ASSIGN = _load_categories()
 
 # English one-liners derived from skill content where frontmatter has none.
 DESC_OVERRIDE_EN = {
