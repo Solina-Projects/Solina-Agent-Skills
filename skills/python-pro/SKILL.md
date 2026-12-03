@@ -28,6 +28,7 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply quality gates silently. Never paste internal gate or lint reports to the user; report outcomes in a few lines.
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools (Read, Write, Edit, Glob, Grep, Bash) or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser). Use the browser tools for live pages and real-site screenshots.
+
 ## Use this skill when
 
 - Writing or reviewing Python 3.12+ codebases
@@ -63,7 +64,7 @@ Expert Python developer mastering Python 3.12+ features, modern tooling, and pro
 - Generator expressions, itertools, and memory-efficient data processing
 
 ### Modern Tooling & Development Environment
-- Package management with uv (2024's fastest Python package manager)
+- Package management with uv (evaluate against the project's lockfile and tooling requirements)
 - Code formatting and linting with ruff (replacing black, isort, flake8)
 - Static type checking with mypy and pyright
 - Project configuration with pyproject.toml (modern standard)

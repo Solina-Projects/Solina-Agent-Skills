@@ -4,10 +4,6 @@ description: Use Expo DOM components to run web code in a webview on native and 
 license: MIT
 ---
 
-# Expo DOM
-
-Use Expo DOM components to run web code in a webview on native and as-is on web.
-
 <!-- MUSE-ADAPT -->
 
 ## Muse adaptation — read first
@@ -26,7 +22,6 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Video generation on this host is limited; never promise video output that a code-only path cannot deliver.
 
 Skill-specific note: No Expo or EAS account is connected yet; EAS build, submit and update flows need the user's sign-in first, arranged with Nasser when a real project starts. All work happens on this VM (Nasser has no computer); keep project files under ~/workspace.
-
 
 ## What are DOM Components?
 
@@ -440,9 +435,5 @@ On web, the `dom` prop is ignored since no webview is needed.
 - The webview has its own JavaScript context — cannot directly share state with native
 
 ## Submitting Feedback
-If you encounter errors, misleading or outdated information in this skill, report it so Expo can improve:
-```bash
-npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-dom" "<actionable feedback>"
-```
-Only submit when you have something specific and actionable to report. Include as much relevant context as possible.
-If an agent repeatedly fails at an Expo task or the user has to step in, submit a brief report of the task, expected result, and what went wrong using `--category evals` and the relevant Expo package or command as `--subject`.
+If this skill has an error, or misleading or outdated information, tell the user and offer to report it to Expo. A report is optional, and the user decides. Do not send a report before the user agrees.
+The `feedback` command of the agent CLI sends a report. Its `--help` lists the categories (`skills` with the subject "expo-dom", `agent-cli` for a problem with the agent CLI, `evals` when an agent repeatedly fails at an Expo task) and the data that a report sends. Show the user the message, and tell the user that the report also carries project and environment details. If you cannot ask the user, put the command with your message in your final summary, so the user can send it. Do not include secrets or personal data.

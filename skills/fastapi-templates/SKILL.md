@@ -5,7 +5,7 @@ description: Create production-ready FastAPI projects with async patterns, depen
 
 # FastAPI Project Templates
 
-Production-ready FastAPI project structures with async patterns, dependency injection, middleware, and best practices for building high-performance APIs.
+Starting-point FastAPI project structures with async patterns, dependency injection, middleware, and best practices for building high-performance APIs.
 
 <!-- MUSE-ADAPT -->
 
@@ -22,6 +22,7 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply quality gates silently. Never paste internal gate or lint reports to the user; report outcomes in a few lines.
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools (Read, Write, Edit, Glob, Grep, Bash) or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser). Use the browser tools for live pages and real-site screenshots.
+
 ## Use this skill when
 
 - Starting new FastAPI projects from scratch
@@ -41,6 +42,12 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply relevant best practices and validate outcomes.
 - Provide actionable steps and verification.
 - If detailed examples are required, open `resources/implementation-playbook.md`.
+
+## Example
+
+```text
+Create a PostgreSQL-backed user API using the playbook. First define request/output/internal schemas and object authorization, then test registration, inactive-token rejection and forbidden cross-user reads. Report missing project files before claiming a runnable service.
+```
 
 ## Resources
 

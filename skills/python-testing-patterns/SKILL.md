@@ -22,6 +22,7 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply quality gates silently. Never paste internal gate or lint reports to the user; report outcomes in a few lines.
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools (Read, Write, Edit, Glob, Grep, Bash) or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser). Use the browser tools for live pages and real-site screenshots.
+
 ## Use this skill when
 
 - Writing unit tests for Python code
@@ -50,3 +51,4 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+- For invariant-driven fuzzing, Hypothesis strategies, shrinking, and deterministic CI seeds, see [Property-Based Testing](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/property-based-testing/SKILL.md).

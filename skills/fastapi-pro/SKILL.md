@@ -11,7 +11,6 @@ metadata:
 
 Build high-performance async APIs with FastAPI, SQLAlchemy 2.0, and Pydantic V2.
 
-
 <!-- MUSE-ADAPT -->
 
 ## Muse adaptation — read first
@@ -27,6 +26,7 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply quality gates silently. Never paste internal gate or lint reports to the user; report outcomes in a few lines.
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools (Read, Write, Edit, Glob, Grep, Bash) or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser). Use the browser tools for live pages and real-site screenshots.
+
 ## Use this skill when
 
 - Working on fastapi pro tasks or workflows
@@ -201,7 +201,7 @@ Expert FastAPI developer specializing in high-performance, async-first API devel
 
 ## Example Interactions
 
-- "Create a FastAPI microservice with async SQLAlchemy and Redis caching"
+- "Create a FastAPI microservice with async SQLAlchemy and Redis caching" (for SQLAlchemy 2.x async loading, constraint naming, and Alembic migration workflows, see [SQLAlchemy 2.0 and Alembic](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/sqlalchemy-alembic/SKILL.md))
 - "Implement JWT authentication with refresh tokens in FastAPI"
 - "Design a scalable WebSocket chat system with FastAPI"
 - "Optimize this FastAPI endpoint that's causing performance issues"

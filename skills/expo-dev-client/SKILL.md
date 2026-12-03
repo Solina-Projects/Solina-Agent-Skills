@@ -4,17 +4,9 @@ description: Build and distribute Expo development clients locally or via TestFl
 license: MIT
 ---
 
-# iOS (requires Xcode)
-eas build -p ios --profile development --local
+Use EAS Build to create development clients for testing native code changes on physical devices. Use this for creating custom Expo Go clients for testing branches of your app.
 
-# Android
-eas build -p android --profile development --local
-```
-
-Local builds output:
-
-- iOS: `.ipa` file
-- Android: `.apk` or `.aab` file
+> **Free locally; cloud builds are paid.** `expo-dev-client` itself is open source and building locally is free. Building or distributing via EAS Build/TestFlight uses your EAS plan's build minutes and needs a paid Apple Developer account for device/TestFlight distribution. See https://expo.dev/pricing.
 
 <!-- MUSE-ADAPT -->
 
@@ -34,10 +26,6 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Video generation on this host is limited; never promise video output that a code-only path cannot deliver.
 
 Skill-specific note: No Expo or EAS account is connected yet; EAS build, submit and update flows need the user's sign-in first, arranged with Nasser when a real project starts. All work happens on this VM (Nasser has no computer); keep project files under ~/workspace.
-
-Use EAS Build to create development clients for testing native code changes on physical devices. Use this for creating custom Expo Go clients for testing branches of your app.
-
-> **Free locally; cloud builds are paid.** `expo-dev-client` itself is open source and building locally is free. Building or distributing via EAS Build/TestFlight uses your EAS plan's build minutes and needs a paid Apple Developer account for device/TestFlight distribution. See https://expo.dev/pricing.
 
 ## Important: When Development Clients Are Needed
 
@@ -87,7 +75,7 @@ Key settings:
 Build iOS dev client and submit to TestFlight in one command:
 
 ```bash
-eas build -p ios --profile development --submit
+npx --yes eas-cli@latest build -p ios --profile development --submit
 ```
 
 This will:
@@ -107,7 +95,17 @@ After receiving the TestFlight email:
 Build a development client on your machine:
 
 ```bash
+# iOS (requires Xcode)
+npx --yes eas-cli@latest build -p ios --profile development --local
 
+# Android
+npx --yes eas-cli@latest build -p android --profile development --local
+```
+
+Local builds output:
+
+- iOS: `.ipa` file
+- Android: `.apk` or `.aab` file
 
 ## Installing Local Builds
 
@@ -136,23 +134,23 @@ adb install build.apk
 
 ```bash
 # iOS only
-eas build -p ios --profile development
+npx --yes eas-cli@latest build -p ios --profile development
 
 # Android only
-eas build -p android --profile development
+npx --yes eas-cli@latest build -p android --profile development
 
 # Both platforms
-eas build --profile development
+npx --yes eas-cli@latest build --profile development
 ```
 
 ## Checking Build Status
 
 ```bash
 # List recent builds
-eas build:list
+npx --yes eas-cli@latest build:list
 
 # View build details
-eas build:view
+npx --yes eas-cli@latest build:view
 ```
 
 ## Using the Dev Client
@@ -166,39 +164,39 @@ Once installed, the dev client provides:
 Connect to local development:
 
 ```bash
-# Start Metro bundler
-npx expo start --dev-client
+# Simulator or emulator: start the dev server and open the dev client (or --android; add --device <serial> for an Android phone)
+npx --yes @expo/agent-cli@latest dev --ios --dev-client --detach --wait-ready
 
-# Scan QR code with dev client or enter URL manually
+# Physical iPhone: start the dev server, then scan the QR code with the dev client
+npx --yes @expo/agent-cli@latest start --dev-client
 ```
 
-When you launch the dev client yourself to screenshot or drive it, skip the onboarding sheet, the dev menu at launch, and the Tools button. On SDK 58+, Expo CLI does this for launches it starts from a non-interactive shell; for a URL you open yourself, use `<scheme>://?__expo_url=<encoded dev server URL>&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1`. On SDK 57 and earlier, launch the iOS app with the `-EXDevMenu*` launch arguments, and on Android open `<scheme>://expo-development-client/?url=<encoded dev server URL>&disableOnboarding=1&disableFab=1&disableAutoLaunch=1`. See `../expo-overview/references/launch-without-dev-menu.md` for the exact commands.
+If no dev client is installed, `dev` builds one on this machine. If this machine cannot build, `dev` only describes an EAS build. It runs one only with `--eas`, which uses EAS credits. Run `dev --ios --dev-client --plan` first, with no dev server running, to see what it will do.
+
+To open a route in the running dev client, run `npx --yes @expo/agent-cli@latest navigate /<route>`.
+
+When you launch the dev client yourself to screenshot or drive it, skip the onboarding sheet, the dev menu at launch, and the Tools button. On SDK 58+, Expo CLI does this for launches it starts from a non-interactive shell, and `navigate` adds the flags to the URL it opens. Use `navigate` in place of a URL you build yourself. On SDK 57 and earlier, launch the iOS app with the `-EXDevMenu*` launch arguments, and on Android open `<scheme>://expo-development-client/?url=<encoded dev server URL>&disableOnboarding=1&disableFab=1&disableAutoLaunch=1`. See `../expo-overview/references/launch-without-dev-menu.md` for the exact commands.
 
 ## Troubleshooting
 
 **Build fails with signing errors:**
 
 ```bash
-eas credentials
+npx --yes eas-cli@latest credentials
 ```
 
 **Clear build cache:**
 
 ```bash
-eas build -p ios --profile development --clear-cache
+npx --yes eas-cli@latest build -p ios --profile development --clear-cache
 ```
 
 **Check EAS CLI version:**
 
 ```bash
-eas --version
-eas update
+npx --yes eas-cli@latest --version
 ```
 
 ## Submitting Feedback
-If you encounter errors, misleading or outdated information in this skill, report it so Expo can improve:
-```bash
-npx --yes @expo/agent-cli@latest feedback --category skills --subject "expo-dev-client" "<actionable feedback>"
-```
-Only submit when you have something specific and actionable to report. Include as much relevant context as possible.
-If an agent repeatedly fails at an Expo task or the user has to step in, submit a brief report of the task, expected result, and what went wrong using `--category evals` and the relevant Expo package or command as `--subject`.
+If this skill has an error, or misleading or outdated information, tell the user and offer to report it to Expo. A report is optional, and the user decides. Do not send a report before the user agrees.
+The `feedback` command of the agent CLI sends a report. Its `--help` lists the categories (`skills` with the subject "expo-dev-client", `agent-cli` for a problem with the agent CLI, `evals` when an agent repeatedly fails at an Expo task) and the data that a report sends. Show the user the message, and tell the user that the report also carries project and environment details. If you cannot ask the user, put the command with your message in your final summary, so the user can send it. Do not include secrets or personal data.

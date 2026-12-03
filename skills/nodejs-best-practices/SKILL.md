@@ -8,6 +8,9 @@ description: Node.js development principles and decision-making. Framework selec
 > Principles and decision-making for Node.js development in 2025.
 > **Learn to THINK, not memorize code patterns.**
 
+## When to Use
+Use this skill when making Node.js architecture decisions, choosing frameworks, designing async patterns, or applying security and deployment best practices.
+
 ---
 
 <!-- MUSE-ADAPT -->
@@ -25,6 +28,7 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Apply quality gates silently. Never paste internal gate or lint reports to the user; report outcomes in a few lines.
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools (Read, Write, Edit, Glob, Grep, Bash) or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser). Use the browser tools for live pages and real-site screenshots.
+
 ## ⚠️ How to Use This Skill
 
 This skill teaches **decision-making principles**, not fixed code to copy.
@@ -46,7 +50,7 @@ What are you building?
 │   └── Hono (zero-dependency, ultra-fast cold starts)
 │
 ├── High Performance API
-│   └── Fastify (2-3x faster than Express)
+│   └── Fastify (benchmark the actual workload)
 │
 ├── Enterprise/Team familiarity
 │   └── NestJS (structured, DI, decorators)
@@ -81,7 +85,7 @@ What are you building?
 ### Native TypeScript
 
 ```
-Node.js 22+: --experimental-strip-types
+Node.js TypeScript support depends on the exact runtime version and syntax; verify the installed release before using type stripping
 ├── Run .ts files directly
 ├── No build step needed for simple projects
 └── Consider for: scripts, simple APIs
@@ -185,7 +189,7 @@ Logs get:
 | Not found | 404 | Resource doesn't exist |
 | Conflict | 409 | Duplicate or state conflict |
 | Validation | 422 | Schema valid but business rules fail |
-| Server error | 500 | Our fault, log everything |
+| Server error | 500 | Internal failure; log redacted diagnostic context |
 
 ---
 
@@ -198,7 +202,7 @@ Logs get:
 | `async/await` | Sequential async operations |
 | `Promise.all` | Parallel independent operations |
 | `Promise.allSettled` | Parallel where some can fail |
-| `Promise.race` | Timeout or first response wins |
+| `Promise.race` | First settled result; a timeout race does not cancel underlying work |
 
 ### Event Loop Awareness
 
@@ -265,7 +269,7 @@ Where to validate:
 - [ ] **Security headers**: Helmet.js or equivalent
 - [ ] **HTTPS**: Everywhere in production
 - [ ] **CORS**: Properly configured
-- [ ] **Secrets**: Environment variables only
+- [ ] **Secrets**: Approved secret store or protected runtime injection; never source-control secrets
 - [ ] **Dependencies**: Regularly audited
 
 ### Security Mindset
@@ -310,7 +314,7 @@ node --test src/**/*.test.ts
 
 ---
 
-## 10. Anti-Patterns to Avoid
+## 9. Anti-Patterns to Avoid
 
 ### ❌ DON'T:
 - Use Express for new edge projects (use Hono)
@@ -331,7 +335,7 @@ node --test src/**/*.test.ts
 
 ---
 
-## 11. Decision Checklist
+## 10. Decision Checklist
 
 Before implementing:
 

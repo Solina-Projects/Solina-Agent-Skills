@@ -54,14 +54,14 @@ Browse by category, or use <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> to find a
 | 📱 | [`expo-animation`](skills/expo-animation) | Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which… |
 | 📱 | [`expo-app-clip`](skills/expo-app-clip) | Add an iOS App Clip target to an Expo app. |
 | 📱 | [`expo-brownfield`](skills/expo-brownfield) | Integrate Expo and React Native into an existing native iOS or Android app. |
-| 📱 | [`expo-data-fetching`](skills/expo-data-fetching) | Use when implementing or debugging ANY network request, API call, or data fetching. |
+| 📱 | [`expo-data-fetching`](skills/expo-data-fetching) | Implement or debug data fetching in Expo apps. |
 | 📱 | [`expo-dev-client`](skills/expo-dev-client) | Build and distribute Expo development clients locally or via TestFlight for internal testing. |
 | 📱 | [`expo-dom`](skills/expo-dom) | Use Expo DOM components to run web code in a webview on native and as-is on web. Migrate web code to native incrementally. |
 | 📱 | [`expo-examples`](skills/expo-examples) | Expo's official example projects - the expo/examples repo of ~70 `with-*` integrations (Stripe, Clerk, Supabase, OpenAI, maps, Reanimated, SQLite, Skia, NativeWind, and… |
 | 📱 | [`expo-migrate-module`](skills/expo-migrate-module) | Migrate an existing Apple/Swift Expo native module from the Expo Modules API 1.0 definition DSL to the 2.0 macro API (sometimes called v2) while preserving its JavaScrip… |
 | 📱 | [`expo-module`](skills/expo-module) | Guide for creating and writing Expo native modules and views using the Expo Modules API (Swift, Kotlin, TypeScript). |
 | 📱 | [`expo-native-ui`](skills/expo-native-ui) | Build beautiful, native-feeling Expo screens. |
-| 📱 | [`expo-overview`](skills/expo-overview) | Entry point and router for every Expo or EAS task. |
+| 📱 | [`expo-overview`](skills/expo-overview) | Entry point for Expo and EAS tasks. Load first when the request mentions Expo, EAS, Expo Go, or an expo-* package, or the project has an expo dependency. |
 | 📱 | [`expo-project-structure`](skills/expo-project-structure) | Folder structure for a new Expo app. Use when scaffolding or laying out a new Expo project with Expo Router, or deciding where a file should live in one. |
 | 📱 | [`expo-router`](skills/expo-router) | Navigation and routing for Expo Router. |
 | 📱 | [`expo-ui`](skills/expo-ui) | Build native UI with the @expo/ui package: real SwiftUI on iOS and Jetpack Compose on Android. |
@@ -98,12 +98,12 @@ Browse by category, or use <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> to find a
 | 🎨 | [`dimensional-drawing`](skills/dimensional-drawing) | Make an Apple-style monochrome dimensional drawing of a UI component or physical product — title-block summary plus one dense drawing sheet with variable-based dimension… |
 | 🎨 | [`dimensional-drawing-motion`](skills/dimensional-drawing-motion) | Turn a finished dimensional drawing sheet into a ~10 s Apple-style motion film — lines draw themselves in, the camera pulls back, layers lift into an exploded view, the… |
 | 🎨 | [`exploded-view`](skills/exploded-view) | Builds interactive 3D explainers of how a machine or product works, in three.js, with a staged exploded view driven by a slider or scroll, x-ray shells, a section cut th… |
-| 🎨 | [`expo-design-system`](skills/expo-design-system) | Build and maintain a design system inside an Expo app - a reusable theme of design tokens (color, spacing, typography, radius, shadow, motion), reusable component struct… |
+| 🎨 | [`expo-design-system`](skills/expo-design-system) | Create or extend an Expo app's theme, design tokens, and reusable component conventions. |
 | 🎨 | [`figma-design`](skills/figma-design) | Create, inspect and maintain Figma design files, components, variables, prototypes and developer handoff using authorized Figma tools. |
 | 🎨 | [`frame-capture`](skills/frame-capture) | Records any web page (three.js, WebGL, canvas, GSAP, CSS animation, scroll-driven video) to a perfectly smooth 60 fps MP4 by running the page on a virtual clock, one exa… |
 | 🎨 | [`frontend-design`](skills/frontend-design) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. |
 | 🎨 | [`hallmark`](skills/hallmark) | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. |
-| 🎨 | [`impeccable`](skills/impeccable) | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing page… |
+| 🎨 | [`impeccable`](skills/impeccable) | Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design… |
 | 🎨 | [`motion-assets`](skills/motion-assets) | Plans and generates the images and video clips an animated website needs with AI image and video models, without wasting money. |
 | 🎨 | [`persian-rtl-design`](skills/persian-rtl-design) | Persian-first and RTL design rules for Nasser's products (Telegram mini-app, bot UI, apps, sites, artifacts). |
 | 🎨 | [`slides`](skills/slides) | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies. |
@@ -121,7 +121,7 @@ Browse by category, or use <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> to find a
 | 💻 | [`api-and-interface-design`](skills/api-and-interface-design) | Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. |
 | 💻 | [`async-python-patterns`](skills/async-python-patterns) | Master Python asyncio, concurrent programming, and async/await patterns for high-performance applications. |
 | 💻 | [`django-pro`](skills/django-pro) | Master Django 5.x with async views, DRF, Celery, and Django Channels. Build scalable web applications with proper architecture, testing, and deployment. |
-| 💻 | [`fast-anything`](skills/fast-anything) | Speed up a slow Python, Node.js/TypeScript, Ruby, Java, Go, PHP, C, C++ or C# app by porting its hottest pure functions to Rust and proving each port gives the same resu… |
+| 💻 | [`fast-anything`](skills/fast-anything) | --- |
 | 💻 | [`fastapi-pro`](skills/fastapi-pro) | Build high-performance async APIs with FastAPI, SQLAlchemy 2.0, and Pydantic V2. Master microservices, WebSockets, and modern Python async patterns. |
 | 💻 | [`fastapi-templates`](skills/fastapi-templates) | Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. |
 | 💻 | [`javascript-pro`](skills/javascript-pro) | Master modern JavaScript with ES6+, async patterns, and Node.js APIs. Handles promises, event loops, and browser/Node compatibility. |
@@ -130,7 +130,7 @@ Browse by category, or use <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> to find a
 | 💻 | [`python-patterns`](skills/python-patterns) | Python development principles and decision-making. Framework selection, async patterns, type hints, project structure. Teaches thinking, not copying. |
 | 💻 | [`python-pro`](skills/python-pro) | Master Python 3.12+ with modern features, async programming, performance optimization, and production-ready practices. |
 | 💻 | [`python-testing-patterns`](skills/python-testing-patterns) | Implement comprehensive testing strategies with pytest, fixtures, mocking, and test-driven development. |
-| 💻 | [`rust-anything`](skills/rust-anything) | Port TypeScript/JavaScript, Python, C, Go, Ruby or Java to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust… |
+| 💻 | [`rust-anything`](skills/rust-anything) | Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot fun… |
 | 💻 | [`rust-best-practices`](skills/rust-best-practices) | Write idiomatic, robust, maintainable Rust. |
 | 💻 | [`rust-port`](skills/rust-port) | Port code from C, C++, Python, Go, JavaScript, or TypeScript into idiomatic Rust that keeps the original behavior: ownership instead of manual memory, Result instead of… |
 | 💻 | [`rust-review`](skills/rust-review) | Review existing Rust code for idiom, API design, error handling, safety, and maintainability, and produce a prioritized report where every finding cites the rule it brea… |
@@ -189,9 +189,9 @@ Browse by category, or use <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> to find a
 | ☁️ | [`ci-cd-and-automation`](skills/ci-cd-and-automation) | Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. |
 | ☁️ | [`ci-cd-android`](skills/ci-cd-android) | CI/CD pipeline for Android AI agents. |
 | ☁️ | [`eas-app-stores`](skills/eas-app-stores) | Build and submit iOS and Android apps with EAS to TestFlight, the App Store, or Google Play. Supports Expo and other React Native projects, plus existing native apps. |
-| ☁️ | [`eas-hosting`](skills/eas-hosting) | Deploy Expo websites and Expo Router API routes to EAS Hosting - export the web bundle, run eas deploy for production and PR preview URLs, manage environment secrets and… |
-| ☁️ | [`eas-observe`](skills/eas-observe) | Use for anything related to EAS Observe - adding `expo-observe` to an Expo project (AppMetricsRoot/ObserveRoot HOC, markInteractive and ObserveInteractiveMarker, the use… |
-| ☁️ | [`eas-simulator`](skills/eas-simulator) | Run and control a user's app on a remote iOS/Android simulator hosted on EAS cloud. |
+| ☁️ | [`eas-hosting`](skills/eas-hosting) | Deploy Expo websites and Expo Router API routes to EAS Hosting - export the web bundle, deploy to production or PR preview URLs, manage environment secrets and custom do… |
+| ☁️ | [`eas-observe`](skills/eas-observe) | Use for anything related to EAS Observe - adding `expo-observe` to an Expo project (ObserveRoot/AppMetricsRoot, markInteractive, useObserve, ObserveInteractiveMarker, th… |
+| ☁️ | [`eas-simulator`](skills/eas-simulator) | Run and control a user's app on a remote iOS/Android simulator with Expo Simulators (also called EAS Simulator). |
 | ☁️ | [`eas-update`](skills/eas-update) | Configure and use EAS Update for over-the-air JavaScript and asset updates with expo-updates and EAS CLI. |
 | ☁️ | [`eas-update-insights`](skills/eas-update-insights) | Check the health of published EAS Update: crash rates, install/launch counts, unique users, payload size, and the split between embedded and OTA users per channel. |
 | ☁️ | [`eas-workflows`](skills/eas-workflows) | Helps understand and write EAS workflow YAML files for Expo projects. |

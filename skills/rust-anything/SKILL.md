@@ -1,6 +1,6 @@
 ---
 name: rust-anything
-description: Port TypeScript/JavaScript, Python, C, Go, Ruby or Java to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, or to make slow code faster with Rust.
+description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
 ---
 
 <!-- MUSE-ADAPT -->
@@ -9,7 +9,7 @@ description: Port TypeScript/JavaScript, Python, C, Go, Ruby or Java to Rust wit
 
 This skill runs inside Muse's own environment, for Nasser. Where the original instructions below conflict with these points, these points win.
 
-- The `rust-anything` CLI (v2.1.0) is installed on this VM at `~/.local/bin/rust-anything`. Run it directly with the shell for every step. The MCP server (`rust-anything mcp`) answers, but its tools are not wired into Muse — use the CLI, exactly as the skill allows ("If the MCP tools are not available, use the CLI").
+- The `rust-anything` CLI installed on this VM is still **v2.1.0** at `~/.local/bin/rust-anything`, but the upstream skill below is synced to **v5.1.1** (2026-12-02). The new commands it describes (`go`, `fuzz`, `rules`, `enable`/`disable`, `report`, `selftest`, `obligations`, `new`, `spec`, `app drift`, `package`, `log`) need the binary upgraded to v5.1.1 first (`cargo install rust-anything`); do not run them against v2.1.0. Run the CLI directly with the shell for every step. The MCP server (`rust-anything mcp`) answers, but its tools are not wired into Muse — use the CLI, exactly as the skill allows ("If the MCP tools are not available, use the CLI").
 - Never run `rust-anything setup` and never ask for an agent restart: there is nothing to register on Muse. The skill files live at `~/workspace/custom-skills/rust-anything/`.
 - Host: Linux VM (x86_64), no GPU. Toolchains live under the home directory only; never rely on system installs.
 - The user (Nasser) is Persian-speaking and phone-only; he has no computer. Deliverables reach him as files in this chat. Explain everything in simple Persian and translate every English label — his English is effectively zero.
@@ -20,10 +20,12 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 - Secrets never go into files, memory or chat output. Publishing anything publicly needs his explicit approval first.
 - The original skill may name Claude Code tools or other agents' commands. Use Muse's own tools instead (file read/write/edit, shell, browser).
 
+
 # Migration to Rust with rust-anything
 
 rust-anything gives you ground truth; you write the Rust. Port one unit at a time, even when the
-goal is the whole app, and call a port done only when `gate` passes.
+goal is the whole app, and call a unit's port done only when `gate` passes. A whole app is done
+only when `rust-anything obligations <repo> --check` also lists nothing and `app lift` has passed.
 
 **Whole app to a pure Rust app** (the user wants the app rewritten in Rust, with the original kept
 only as reference): read [whole-app.md](whole-app.md) first and follow it. It grills the user on
@@ -31,23 +33,52 @@ the decisions, researches the dependencies, records the whole app, puts a Rust f
 of the original, runs the steps below for every unit, then lifts the app to a standalone Rust
 binary (or, for a library, one pure Rust crate). CLIs, HTTP servers and libraries.
 
-Languages: TypeScript/JavaScript, Python, C, Go, Ruby, Java. The language is detected; `--lang`
-overrides it. The steps are the same everywhere; only the bridge differs (napi-rs or wasm for
-TS, PyO3, a C ABI, cgo, a magnus extension, JNI), and the original's callers keep their API.
-For PHP: `analyze`, and for a whole app `app record`, `app replay` and
-`app front-door` (CLIs, and servers run with `php -S 127.0.0.1:{port} router.php`); `bridge` does not
-take PHP units yet, so tell the user before planning a PHP port past the front door. C# works
-the same way: record a built app (`dotnet out/app.dll`, servers with
-`--urls http://127.0.0.1:{port}`); `bridge` does not take C# units yet.
+**A new app in Rust** (nothing to port: the user wants a new command-line tool): read
+[new-app.md](new-app.md) and follow it. The user's approved cases stand in for the original:
+`rust-anything new` starts the app with a spec, the user approves its cases, and `spec check`
+decides when it is done.
 
-Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `profile`,
-`analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`, and for a
-whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`.
+The language is detected; `--lang` overrides it. The steps are the same for every language; the
+bridge and the traps differ, and the original's callers keep their API. **Before writing a port,
+read the file for the unit's language** in [languages/](languages/): how its constructs map to
+Rust, and the traps that made recorded cases differ.
+[typescript.md](languages/typescript.md) (TS and JS), [python.md](languages/python.md),
+[go.md](languages/go.md), [ruby.md](languages/ruby.md), [java.md](languages/java.md),
+[kotlin.md](languages/kotlin.md), [c.md](languages/c.md), [php.md](languages/php.md),
+[csharp.md](languages/csharp.md), [powershell.md](languages/powershell.md),
+[swift.md](languages/swift.md).
+
+Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `go`,
+`profile`, `analyze`, `bridge`, `refresh`, `record`, `build`, `diff`, `bench`, `shadow`, `gate`,
+`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
+`obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
+none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
+[whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.
 If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
 to install it (`cargo install rust-anything`) and run
 `rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
 setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
 and prints the command that fixes it.
+
+## Only the slow part: `go`
+
+When the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for
+the top hot function in one call:
+
+```sh
+rust-anything go -- python3 app.py          # profile, bridge, record, write rust/<fn>-rs/TASK.md
+# port src/port.rs as TASK.md says (build, diff, gate), then the same command again:
+rust-anything go -- python3 app.py          # build, diff, gate, and enable when all pass
+```
+
+It picks the outermost exported function of a portable unit that takes arguments, batched where
+`profile` advises it (`--function` picks another), and records generated cases plus the calls the
+workload makes. You are the agent: port only that function, and do not pass `--agent` (that hands
+the port to another agent process). `go` switches the unit on only when every case matches, gate
+passes and `bench` shows it is not slower as its callers call it; a `slower` stage names the
+batch class to call from the loop or the caller to port with it. Report its stage and next step
+to the user. `rust-anything report <crate>` then writes
+`report/REPORT.md` and `report/card.svg` with measured numbers for the pull request.
 
 ## 0. Profile: find what is worth moving
 
@@ -59,7 +90,8 @@ rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby
 ```
 
 It runs a real workload under the runtime's own profiler and lists hot functions with their
-callers and advice. Go profiles only through `go test`; C is not supported (use `perf`).
+callers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
+are not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).
 
 - A small function called once per item is **not** worth porting alone: one call into Rust costs
   more than its work, and JITs (V8, the JVM, Go) run it in nanoseconds. Port it together with its
@@ -80,39 +112,54 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
   silently: flag it.
-- **Wait for the user's approval of the plan and of the first unit.**
+- Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:
+  - `replace`: the Rust replaces the original, which is deleted after cut-over.
+  - `bindings`: callers keep importing the unit through the bindings for good, so the binding
+    surface is public API.
+  - `scaffold`: the bindings are temporary and are deleted at cut-over.
+- `record` compares what a function **returns or throws**; for TS/JS, Python, Ruby, Go, Java, Kotlin, PHP and C# functions it also
+  keeps the arguments after the call and what it printed to standard output, and `diff` compares
+  both (the port takes a changed argument as `&mut` and writes its output to `stdout: &mut String`).
+  In PowerShell and Swift, `bridge` keeps an export in the original (and says why) when it returns
+  nothing, prints or changes an argument in place; in every language when it reads the environment or
+  module state, or takes a callback or a class instance: a port that did nothing would pass every case. Tell the user which exports stayed and why; do not try
+  to bridge them with `--force` (it does not apply to them) or by editing the recording.
+- **Wait for the user's approval of the plan, the first unit and its end state.**
 
 ## 2. Port one unit
 
 ```sh
-rust-anything bridge <repo> <unit-id>          # crate in <repo>/rust/<name>; never overwrites
+rust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   # crate in <repo>/rust/<name>; never overwrites
 rust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl
 ```
 
 - If the original has tests, record their calls too: `record <crate> --from-tests -- npx jest`
   (TS/JS, any runner) or `-- pytest` (Python). Every call the suite makes to the unit's exported
-  functions becomes a case; the source is restored afterwards. Exports that are not function
-  declarations (`export const f = () => ...`) are listed as not captured.
-- Add real-world inputs with `--inputs cases.jsonl` (`{"fn": name, "args": [...]}` per line) when
+  functions becomes a case; the source is restored afterwards.
+- Add real-world inputs with `--inputs inputs.jsonl` (`{"fn": name, "args": [...]}` per line; a file of your own, not the recording) when
   the generated ones cannot reach the interesting paths (structured arguments, domain strings).
-- TS that cannot run directly in Node (extensionless imports, path aliases): record from built
-  output with `--module dist/x.mjs`, or pass `--node-arg=--import=tsx`.
+  A string argument there that holds JSON or base64 JSON gets cases with its inner values changed
+  (dates in other shapes, numbers, strings), and `fuzz` varies them further.
 - If the original has no tests, `record` is the characterization suite: keep `cases.jsonl`.
+
+**A port keeps behavior, bugs included.** Port a known bug as it is, and fix it in its own change
+once the port's `gate` passes, with each case the fix changes listed in `known-diffs.jsonl` and its
+reason, but only after the user says yes (step 3): never to turn a red `diff` or `gate` green. A change that ports and fixes at once cannot be told apart from a regression.
 
 Write the port in `src/port.rs` only; `src/lib.rs` and the wrappers are generated. After changing
 a signature in `port.rs`, run `rust-anything refresh <crate>`.
 
+Before writing code, run `rust-anything rules <repo>` and follow every rule it lists: behavior the
+user already corrected in an earlier unit. Each time the user corrects how the port behaves, add
+it right away with `rust-anything rules <repo> --add "<the rule, in one sentence>"`, so the next
+unit and the next agent keep it.
+
 - Read each risk the plan lists for the unit, at its `file:line`, before writing code.
-- String offsets: JS and Java index UTF-16 code units, Rust UTF-8 bytes: use `src/utf16.rs`.
-- Errors: return `Err("TypeName: message")`; it becomes that exception in Python, Ruby and Java,
-  and the `error` text in Go. Inside `port.rs`, a small error enum is clearer; turn it into that
-  string only in the exported function.
-- Letters and digits: Rust's `char::is_alphanumeric` takes more than Java's
-  `Character.isLetterOrDigit` (letters and decimal digits, per UTF-16 unit, so nothing beyond
-  U+FFFF) or Python's `str.isalpha` (letters only). Match the original's rule by general category.
-- Numbers in Python and Ruby: ints that the original passes through must come back as ints;
-  in Python ports use `crate::pynum::Num` for int-or-float, not `serde_json::Value`.
-- C: inputs recorded as `crash:` are undefined behavior; any result passes.
+- Errors: return `Err("TypeName: message")`; the bindings raise that type in the caller's
+  language (the language file says how names resolve and what `diff` compares). A unit recorded
+  with `record --messages` is held to the original's message as well as its type. Inside
+  `port.rs`, a small error enum is clearer; turn it into that string only in the exported
+  function.
 - Ordered maps and object keys: `indexmap` where order reaches output.
 - Regex lookaround or backreferences: `fancy-regex`, not `regex`. Either way, `\w`, `\b`, `\d`
   and case-insensitive matching treat non-ASCII text differently from the source language's
@@ -152,7 +199,7 @@ Close the batch when done in Go and Java (finalizers are only a fallback).
   Java) the port itself must be fast: handle ASCII without Unicode tables, build each result in one
   pre-sized `String`, avoid intermediate copies. Keep `diff` passing.
 - Items and other arguments: numbers, booleans and strings (Ruby: any value); results: numbers,
-  booleans or strings. Not for C.
+  booleans or strings. Not for C, PHP, C#, PowerShell or Swift: `bridge --batch` refuses them.
 - Batch crates allocate with mimalloc, which is built from C. Pass `--allocator rusty_alloc` to
   `bridge` if the target has no C compiler.
 
@@ -164,12 +211,18 @@ rust-anything diff <crate>                     # must be N/N
 rust-anything bench <crate>                    # original vs Rust, bridge included, with a verdict
 ```
 
-A mismatch is a behavior difference: fix the port, never the recording. If the difference is
-intended (the user wants the port to fix a bug of the original), ask the user first, then add one
-line per case to `<crate>/known-diffs.jsonl`: `{"fn", "args", "actual", "reason"}`, with `fn`,
-`args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
-and `gate` fails once it no longer differs, so remove the line then. If `gate` says the recording
-is stale, the original changed: record again before porting further. After pulling upstream
+`diff` groups the mismatches into distinct differences (fix the largest group first) and names
+where each first differs (`at`: the channel, the JSON path, the character). To hand a failing diff
+to someone else, `diff --redact` shows only shapes and hashes, no arguments or outputs.
+
+A mismatch is a behavior difference: fix the port, never the recording. An intended difference
+(the bug fix that follows a passing `gate`, or a value Rust cannot hold, such as a lone surrogate)
+needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl`:
+`{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
+and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
+`int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
+whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
+If `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream
 changes, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then
 `diff`, and the new mismatches are what changed upstream.
 
@@ -197,7 +250,14 @@ rust-anything shadow <crate>                   # drop-in with the original's API
 
 Load the shadow where the app loaded the original. `RUST_ANYTHING_MODE=shadow` (default) returns the
 original's results and reports Rust mismatches; `new` switches to Rust; `old` turns Rust off.
-The public API does not change.
+The public API does not change. PHP, C#, PowerShell and Swift have no shadow module: `shadow`
+refuses them and names what to do instead once `diff` passes (require or compile the generated
+wrapper in place of the original; for PowerShell, `enable`).
+
+For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on in place instead: one
+marked block in the original files rebinds its functions to Rust for every caller.
+`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`
+runs the original for one run. Ask the user before enabling: it edits their source files.
 
 ## 5. Done means gate passes
 
@@ -210,9 +270,23 @@ fmt, clippy with warnings as errors, cargo tests, `unsafe` only with SAFETY comm
 reached by a recorded failing case (add one with `record --inputs` when gate names it), no
 `unwrap`, `expect` or `panic!` in a function whose original returns an error (return `Err`; for a
 state the original also treats as impossible, a `// INFALLIBLE: <why>` comment), the port at most
-3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code), the
+3x the original's lines plus 50 for imports and signatures (over that, use the crates `analyze` lists and fold repeated code; if
+matching the original needs more, such as a parser no crate reproduces, tell the user instead of
+dropping behavior: only they can allow the unit more, with a `[[size]]` decision), the
 module builds, every export present, every recorded case matches. A Rust panic never matches a
-recorded error: return `Err` where the original throws.
+recorded error: return `Err` where the original throws. Gate also fails a port that writes
+recorded results into its code, has fewer tests or assertions than at its last passing gate, or
+runs on an edited `cases.jsonl`: compute every result, and never weaken a test or the recording.
+
+**Never loosen a verdict to turn it green.** These flags make a pass weaker, and only the user
+decides to use them, after reading what they cover: `--accept-known-diffs`,
+`--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
+(above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
+`enable --force`. Do not
+write a `[[size]]` decision, add lines to `known-diffs.jsonl`, delete `recorded-from.json` or a recorded case, or lower
+`go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
+it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or
+dropped inputs is a weaker pass: say so.
 
 Then report to the user, and **wait for their go-ahead before the next unit**:
 

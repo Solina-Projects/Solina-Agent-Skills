@@ -11,7 +11,7 @@ Cloudflare Workers — no Chromium process or container. It fetches a page,
 runs its JavaScript, lays it out and paints it. It speaks the Chrome
 DevTools Protocol (CDP), so Puppeteer, Playwright and chrome-devtools-mcp
 can drive it. Repo: https://github.com/cloudflare/kitesurf (Apache-2.0,
-~2.5k stars, created 2026-09-30). Playground: https://kitesurf.dev/
+~2.7k stars, created 2026-09-30). Playground: https://kitesurf.dev/
 
 ## When to use it
 Fallback when Muse's own browser cannot read a site: `browser.open` fails,
