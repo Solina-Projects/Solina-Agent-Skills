@@ -1,0 +1,22 @@
+name: recurring_round_promises
+title: Promises in Recurring Round Reports
+description: Promise a later timed action in a recurring round report only when a scheduled job or an open session will actually perform it.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No recurring round report in the window repeats a later timed auto-action promise that no scheduled job or open session will perform, and each wake-hour Jakdi report states instead that unanswered prizes expire unclaimed
+    window_days: 4
+  rationale: 'Wake-hour Jakdi round reports repeated the same false promise in round after round (17:00 message assistant-msg-cac3f981 and the 18:00 through 16:00 rounds on 2026-11-27): unconfirmed discounts would be auto-rejected at HH:50. The alignment synthesis and MEMORY.md record that this reject does not happen in practice because the round''s browser windows are already closed by HH:50, so no click is made and discounts simply expire unclaimed, and the enabled schedules list no HH:50 job to perform it. A correction at 17:02 on 2026-11-26 (assistant-msg-eb01a16e) named the false promise openly, yet later rounds reverted to it, showing that memory alone did not change the recurring reports. No searched skill covers this: verify_live_state governs claims about present state, not promises of a later timed action, scheduling governs bookings, and no Jakdi skill exists. The new skill teaches the check before the promise and the corrected wording, listed in every conversation so scheduled round workers see it. The other window signals did not meet the bar for a second proposal: the Axon ambiguous-command case was a single instance corrected within two minutes with no harm, the Keenable pasted-prompt case was a single instance with no coding started, the prep-logout warnings were already self-corrected inside the reports themselves, and the 104 tool failures share no single reusable shape.'
+  evidence_handles:
+  - message:assistant-msg-cac3f981-4399-7402-70dd-4399ee2fa1e7
+  - message:assistant-msg-eb01a16e-7f17-5972-1fa3-9d0dd197b28f
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - ~/MEMORY.md
+  needs_review: false
+  review_after: 2026-12-01T13:09:54.939179+00:00
+  reviewed_at: 2026-11-27T13:09:54.939179+00:00
+  run_id: sirun_a778d6ce78db4a7d940e7abd1b5ffc9d

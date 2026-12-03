@@ -30,7 +30,6 @@ This skill runs inside Muse's own environment, for Nasser. Where the original in
 
 Skill-specific note: Part of the UI UX Pro Max set. Use it under Hallmark direction and the antislop quality gate, applied silently.
 
-
 ## When to Use
 
 - Marketing presentations and pitch decks
